@@ -45,7 +45,7 @@ a{color:var(--red);text-underline-offset:3px}
 @keyframes sway{from{transform:rotate(-2deg)}to{transform:rotate(3deg)}}
 </style>
 <nav class="nav" aria-label="Sections"><div class="in"><b>Siti Asdiah Masran</b><div>
-<a href="#about">About</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#teaching">Teaching</a><a href="#background">Background</a><a href="#contact">Contact</a>
+<a href="#about">About</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#writing">Writing</a><a href="#teaching">Teaching</a><a href="#background">Background</a><a href="#contact">Contact</a>
 </div></div></nav>
 
 <section class="hero">
@@ -166,6 +166,21 @@ button{background:none;border:0;padding:0;color:var(--red);text-decoration:under
 </ol><p style="margin-top:24px"><a href="https://scholar.google.com/citations?user=YNWGJfsAAAAJ&amp;hl=en">See my Google Scholar profile</a></p></div></section>
 
 <style>
+#writing{background:var(--deep);color:#fff}
+#writing p{color:#dcebea}#writing a{color:#ffc2b5}
+#posts{list-style:none;margin:28px 0;padding:0;display:grid;gap:24px 40px}#posts:empty{display:none}
+@media(min-width:820px){#posts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#posts li{border-top:2px solid #ffc2b5;padding-top:14px}
+#posts a{display:block;font:400 21px/1.3 "Young Serif",Georgia,serif;color:#fff;overflow-wrap:anywhere}
+#posts span{display:block;margin-top:8px;font-size:15px;color:#ffc2b5}
+</style>
+<section class="band" id="writing"><div class="in"><h2>Writing</h2>
+<p>I write about research, events and teaching, old and new, on my blog, Asdiah’s Notes and Thoughts.</p>
+<ul id="posts"></ul>
+<p><a href="https://sitiasdiah.blogspot.com/">Visit the blog</a></p>
+</div></section>
+
+<style>
 #teaching{background:var(--tint)}
 .rows>div{display:grid;gap:4px 32px;padding:22px 0;border-top:1px solid light-dark(#efc6b6,#25525a)}
 .rows p{max-width:62ch}
@@ -242,5 +257,22 @@ footer{background:var(--sea);color:#fff;padding:22px max(5vw,20px);font-size:15p
   }
 }
 </script>
+<script>
+// Shows the three newest blog posts. If Blogger is unavailable, the blog link still works.
+function showPosts(data) {
+  const list = document.getElementById('posts');
+  for (const e of (data?.feed?.entry || []).slice(0, 3)) {
+    const url = (e.link || []).find(l => l.rel === 'alternate')?.href;
+    if (!/^https?:/.test(url || '')) continue;
+    const li = document.createElement('li'), a = document.createElement('a'), d = document.createElement('span');
+    a.href = url;
+    a.textContent = e.title?.$t || 'Untitled post';
+    d.textContent = new Date(e.published.$t).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    li.append(a, d);
+    list.append(li);
+  }
+}
+</script>
+<script async src="https://sitiasdiah.blogspot.com/feeds/posts/summary?alt=json-in-script&amp;max-results=3&amp;callback=showPosts"></script>
 </body>
 </html>
